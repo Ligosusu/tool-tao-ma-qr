@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Công cụ tạo mã QR offline</title>
+<style>
+:root{--ink:#17211e;--muted:#64736d;--line:#dbe5df;--paper:#f5f8f5;--white:#fff;--green:#177b57;--green-dark:#0f5e41;--mint:#e4f4ec;--amber:#fff3d6;--amber-ink:#765213;--shadow:0 18px 55px rgba(25,57,42,.08)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 4% 4%,#e8f5ec 0,transparent 37%),var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.shell{width:min(1100px,calc(100% - 36px));margin:0 auto;padding:38px 0 56px}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.02em}.brandmark{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--green);color:white}.offline-pill{font-size:12px;font-weight:700;color:var(--green-dark);border:1px solid #c9e4d4;background:#f5fff8;padding:6px 10px;border-radius:99px}.intro{max-width:760px;margin:0 0 25px}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:11px;font-weight:800;color:var(--green);margin:0 0 8px}.intro h1{font-size:clamp(30px,4vw,44px);letter-spacing:-.045em;line-height:1.1;margin:0 0 12px}.intro p{color:var(--muted);margin:0;max-width:680px}.layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(320px,.82fr);gap:20px;align-items:start}.card{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.form-card{padding:22px}.result-card{padding:22px;position:sticky;top:18px}.field{margin:0 0 17px}.field label,.field-label{display:block;font-size:13px;font-weight:720;margin-bottom:7px}.hint{color:var(--muted);font-size:12px;margin:6px 0 0}.control{display:block;width:100%;border:1px solid #cad7cf;border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink);outline:none;transition:border .15s,box-shadow .15s}.control:focus{border-color:var(--green);box-shadow:0 0 0 3px #177b571c}.control::placeholder{color:#97a39d}textarea.control{min-height:126px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hidden{display:none!important}.generate{width:100%;border:0;border-radius:11px;padding:12px 16px;color:#fff;background:var(--green);font-weight:750;box-shadow:0 7px 16px #177b5728}.generate:hover{background:var(--green-dark)}.status{min-height:20px;margin:12px 0 0;color:var(--muted);font-size:13px}.status.error{color:#a6342c;font-weight:650}.status.good{color:var(--green-dark)}.warning{padding:11px 12px;background:var(--amber);border:1px solid #f1d99c;border-radius:10px;color:var(--amber-ink);font-size:12px;line-height:1.45;margin:0 0 16px}.warning strong{display:block;margin-bottom:2px}.canvas-wrap{display:grid;place-items:center;min-height:310px;padding:18px;background:#f4f7f4;border:1px dashed #d0ded4;border-radius:13px}.canvas-wrap canvas{display:block;width:min(100%,300px);height:auto;image-rendering:pixelated;background:#fff;box-shadow:0 8px 22px #17211e14}.placeholder{text-align:center;color:var(--muted);font-size:13px;max-width:200px}.placeholder-icon{font-size:34px;display:block;margin-bottom:8px;color:#a9b9af}.result-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:15px}.result-head h2{font-size:18px;letter-spacing:-.02em;margin:0}.meta{font-size:11px;color:var(--muted);text-align:right}.result-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}.secondary{border:1px solid #bfd3c6;border-radius:10px;background:white;color:var(--green-dark);padding:10px;font-weight:700}.secondary:hover{background:#f1faf4}.secondary:disabled{opacity:.48;cursor:not-allowed}.bytes{margin-top:10px;color:var(--muted);font-size:12px;text-align:center}.foot{margin:20px 2px 0;color:var(--muted);font-size:12px}.foot strong{color:#34443b}.divider{height:1px;background:var(--line);margin:19px 0}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.result-card{position:static}.canvas-wrap{min-height:280px}}@media(max-width:480px){.shell{width:min(100% - 22px,620px);padding-top:22px}.topline{margin-bottom:22px}.form-card,.result-card{padding:17px}.row{grid-template-columns:1fr;gap:0}.canvas-wrap{min-height:240px}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <div class="topline"><div class="brand"><span class="brandmark" aria-hidden="true">▦</span><span>QR Offline</span></div><span class="offline-pill">● Hoạt động không cần mạng</span></div>
+  <header class="intro"><p class="eyebrow">Riêng tư · chạy ngay trên máy</p><h1>Tạo mã QR, không gửi dữ liệu đi đâu.</h1><p>Soạn nội dung, xem trước và tải ảnh PNG. Mã được tạo hoàn toàn trong trình duyệt bằng JavaScript thuần.</p></header>
+  <div class="layout">
+    <section class="card form-card" aria-label="Thông tin mã QR">
+      <div class="field"><label for="kind">Loại nội dung</label><select class="control" id="kind"><option value="text">Văn bản hoặc URL</option><option value="wifi">Wi‑Fi</option><option value="vcard">Danh thiếp (vCard)</option><option value="bank">Chuyển khoản / tài khoản (văn bản)</option></select></div>
+      <div id="panel-text" class="panel">
+        <div class="field"><label for="textInput">Văn bản hoặc địa chỉ URL</label><textarea id="textInput" class="control" placeholder="Nhập nội dung muốn chia sẻ…" spellcheck="false"></textarea><p class="hint">URL sẽ được mã hóa như văn bản; ứng dụng quét có thể tự nhận diện liên kết.</p></div>
+      </div>
+      <div id="panel-wifi" class="panel hidden">
+        <div class="field"><label for="ssid">Tên mạng (SSID)</label><input id="ssid" class="control" autocomplete="off" placeholder="Ví dụ: Nha cua toi"></div>
+        <div class="row"><div class="field"><label for="security">Bảo mật</label><select id="security" class="control"><option value="WPA">WPA / WPA2 / WPA3</option><option value="WEP">WEP</option><option value="nopass">Không mật khẩu</option></select></div><div class="field" id="wifi-password-wrap"><label for="wifiPassword">Mật khẩu</label><input id="wifiPassword" class="control" type="text" autocomplete="off" placeholder="Nhập mật khẩu Wi‑Fi"></div></div>
+        <p class="hint">QR Wi‑Fi dùng cú pháp WIFI chuẩn phổ biến. Cân nhắc nơi bạn chia sẻ vì mã chứa thông tin mạng.</p>
+      </div>
+      <div id="panel-vcard" class="panel hidden">
+        <div class="row"><div class="field"><label for="fullName">Họ tên</label><input id="fullName" class="control" autocomplete="name" placeholder="Nguyễn An"></div><div class="field"><label for="organization">Tổ chức (không bắt buộc)</label><input id="organization" class="control" autocomplete="organization" placeholder="Công ty / đơn vị"></div></div>
+        <div class="row"><div class="field"><label for="phone">Điện thoại</label><input id="phone" class="control" type="tel" autocomplete="tel" placeholder="+84…"></div><div class="field"><label for="email">Email</label><input id="email" class="control" type="email" autocomplete="email" placeholder="ten@example.com"></div></div>
+        <div class="field"><label for="website">Website (không bắt buộc)</label><input id="website" class="control" type="url" placeholder="https://…"></div>
+      </div>
+      <div id="panel-bank" class="panel hidden">
+        <p class="warning"><strong>Không phải VietQR.</strong>Ứng dụng chỉ tạo QR chứa văn bản thường. Không khẳng định app ngân hàng sẽ tự nhận diện hay điền sẵn giao dịch. Hãy kiểm tra kỹ thông tin và chỉ chuyển tiền trong ứng dụng ngân hàng chính thức.</p>
+        <div class="row"><div class="field"><label for="bankName">Ngân hàng / đơn vị</label><input id="bankName" class="control" autocomplete="off" placeholder="Tên ngân hàng"></div><div class="field"><label for="accountName">Chủ tài khoản</label><input id="accountName" class="control" autocomplete="off" placeholder="Tên người nhận"></div></div>
+        <div class="row"><div class="field"><label for="accountNumber">Số tài khoản</label><input id="accountNumber" class="control" inputmode="numeric" autocomplete="off" placeholder="Số tài khoản"></div><div class="field"><label for="amount">Số tiền (không bắt buộc)</label><input id="amount" class="control" inputmode="decimal" placeholder="Ví dụ: 250000"></div></div>
+        <div class="field"><label for="transferNote">Nội dung chuyển khoản (không bắt buộc)</label><input id="transferNote" class="control" placeholder="Ví dụ: Nguyen An thanh toan"></div>
+      </div>
+      <div class="divider"></div>
+      <button class="generate" id="generate" type="button">Tạo mã QR</button>
+      <p class="status" id="status" role="status" aria-live="polite">Nhập nội dung rồi chọn “Tạo mã QR”.</p>
+    </section>
+    <section class="card result-card" aria-label="Kết quả mã QR">
+      <div class="result-head"><h2>Mã QR của bạn</h2><div class="meta" id="meta">Chưa tạo</div></div>
+      <div class="canvas-wrap" id="canvasWrap"><div class="placeholder" id="placeholder"><span class="placeholder-icon">▦</span>QR sẽ xuất hiện tại đây sau khi tạo.</div><canvas id="qrCanvas" class="hidden" aria-label="Ảnh mã QR"></canvas></div>
+      <div class="result-actions"><button type="button" id="download" class="secondary" disabled>Tải PNG</button><button type="button" id="copy" class="secondary" disabled>Sao chép nội dung</button></div>
+      <div class="bytes" id="byteInfo">Không lưu nội dung vào bộ nhớ.</div>
+      <p class="foot"><strong>Định dạng:</strong> QR Model 2, byte-mode, ECC-L. Chỉ hỗ trợ phiên bản 1–5; dung lượng tối đa 106 byte UTF‑8.</p>
+    </section>
+  </div>
+</main>
+<script>
+'use strict';
+(() => {
+  // ECC-L cho phiên bản 1–5: mỗi phiên bản trong dải này dùng một block RS.
+  const QR_VERSIONS = [
+    {version:1,size:21,data:19,ecc:7,align:[]},
+    {version:2,size:25,data:34,ecc:10,align:[6,18]},
+    {version:3,size:29,data:55,ecc:15,align:[6,22]},
+    {version:4,size:33,data:80,ecc:20,align:[6,26]},
+    {version:5,size:37,data:108,ecc:26,align:[6,30]}
+  ];
+  const el = id => document.getElementById(id);
+  const encoder = new TextEncoder();
+  let currentPayload = '';
+  let currentVersion = 0;
+
+  function escapeWifi(value) { return value.replace(/[\\;,:]/g, ch => '\\' + ch); }
+  function escapeVCard(value) { return value.replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/([;,])/g,'\\$1'); }
+  function fieldValue(id) { return el(id).value.trim(); }
+  function makePayload() {
+    const kind = el('kind').value;
+    if (kind === 'text') return el('textInput').value;
+    if (kind === 'wifi') {
+      const ssid = fieldValue('ssid');
+      const security = el('security').value;
+      const password = el('wifiPassword').value;
+      if (!ssid) throw new Error('Vui lòng nhập tên mạng Wi‑Fi.');
+      if (security !== 'nopass' && !password) throw new Error('Vui lòng nhập mật khẩu hoặc chọn “Không mật khẩu”.');
+      return security === 'nopass'
+        ? `WIFI:T:nopass;S:${escapeWifi(ssid)};;`
+        : `WIFI:T:${security};S:${escapeWifi(ssid)};P:${escapeWifi(password)};;`;
+    }
+    if (kind === 'vcard') {
+      const name = fieldValue('fullName');
+      if (!name) throw new Error('Vui lòng nhập họ tên cho danh thiếp.');
+      const lines = ['BEGIN:VCARD','VERSION:3.0',`FN:${escapeVCard(name)}`];
+      const org = fieldValue('organization'), phone = fieldValue('phone'), email = fieldValue('email'), website = fieldValue('website');
+      if (org) lines.push(`ORG:${escapeVCard(org)}`);
+      if (phone) lines.push(`TEL;TYPE=CELL:${escapeVCard(phone)}`);
+      if (email) lines.push(`EMAIL:${escapeVCard(email)}`);
+      if (website) lines.push(`URL:${escapeVCard(website)}`);
+      lines.push('END:VCARD');
+      return lines.join('\r\n');
+    }
+    const bank = fieldValue('bankName'), name = fieldValue('accountName'), account = fieldValue('accountNumber');
+    if (!bank || !name || !account) throw new Error('Vui lòng nhập ngân hàng, chủ tài khoản và số tài khoản.');
+    const lines = ['TK (KHÔNG PHẢI VIETQR)',`NH: ${bank}`,`Chủ TK: ${name}`,`STK: ${account}`];
+    const amount = fieldValue('amount'), note = fieldValue('transferNote');
+    if (amount) lines.push(`Tiền: ${amount}`);
+    if (note) lines.push(`ND: ${note}`);
+    return lines.join('\n');
+  }
+
+  // GF(256) của QR dùng đa thức nguyên thủy x^8+x^4+x^3+x^2+1 (0x11D).
+  function gfMultiply(x, y) {
+    let z = 0;
+    for (let i=7; i>=0; i--) {
+      z = (z << 1) ^ ((z >>> 7) * 0x11D);
+      z ^= ((y >>> i) & 1) * x;
+    }
+    return z;
+  }
+  function rsDivisor(degree) {
+    const result = new Uint8Array(degree);
+    result[degree-1] = 1;
+    let root = 1;
+    for (let i=0; i<degree; i++) {
+      for (let j=0; j<degree; j++) {
+        result[j] = gfMultiply(result[j], root);
+        if (j+1 < degree) result[j] ^= result[j+1];
+      }
+      root = gfMultiply(root, 2);
+    }
+    return result;
+  }
+  function rsRemainder(data, degree) {
+    const divisor = rsDivisor(degree), rem = new Uint8Array(degree);
+    for (const byte of data) {
+      const factor = byte ^ rem[0];
+      rem.copyWithin(0,1); rem[degree-1] = 0;
+      for (let i=0; i<degree; i++) rem[i] ^= gfMultiply(divisor[i], factor);
+    }
+    return rem;
+  }
+  function appendBits(bits, value, count) { for (let i=count-1; i>=0; i--) bits.push((value >>> i) & 1); }
+  function makeDataCodewords(bytes, spec) {
+    const bits = [];
+    appendBits(bits, 0b0100, 4);            // byte-mode indicator
+    appendBits(bits, bytes.length, 8);       // versions 1–5 dùng length field 8 bit
+    for (const byte of bytes) appendBits(bits, byte, 8);
+    const capacity = spec.data * 8;
+    for (let i=0; i<Math.min(4, capacity-bits.length); i++) bits.push(0); // terminator
+    while (bits.length % 8) bits.push(0);
+    const words = [];
+    for (let i=0; i<bits.length; i+=8) {
+      let value=0; for (let j=0; j<8; j++) value=(value<<1)|bits[i+j]; words.push(value);
+    }
+    for (let pad=0; words.length < spec.data; pad++) words.push(pad % 2 === 0 ? 0xEC : 0x11);
+    return Uint8Array.from(words);
+  }
+  function bchRemainder(value, polynomial) {
+    let v=value;
+    const degree = n => 31-Math.clz32(n);
+    while (degree(v) >= degree(polynomial)) v ^= polynomial << (degree(v)-degree(polynomial));
+    return v;
+  }
+  function maskCondition(mask, x, y) {
+    switch(mask) {
+      case 0: return (x+y)%2===0;
+      case 1: return y%2===0;
+      case 2: return x%3===0;
+      case 3: return (x+y)%3===0;
+      case 4: return (Math.floor(y/2)+Math.floor(x/3))%2===0;
+      case 5: return (x*y)%2+(x*y)%3===0;
+      case 6: return ((x*y)%2+(x*y)%3)%2===0;
+      case 7: return ((x+y)%2+(x*y)%3)%2===0;
+      default: throw new Error('Mask không hợp lệ.');
+    }
+  }
+  function createBase(spec) {
+    const n=spec.size, matrix=Array.from({length:n},()=>Array(n).fill(false));
+    const reserved=Array.from({length:n},()=>Array(n).fill(false));
+    function setFunction(x,y,dark) { if (x>=0 && y>=0 && x<n && y<n) { matrix[y][x]=dark; reserved[y][x]=true; } }
+    // Finder 7×7 cùng separator trắng một module, vẽ quanh ba góc.
+    for (const [cx,cy] of [[3,3],[n-4,3],[3,n-4]]) {
+      for (let dy=-4; dy<=4; dy++) for (let dx=-4; dx<=4; dx++) {
+        const d=Math.max(Math.abs(dx),Math.abs(dy));
+        setFunction(cx+dx,cy+dy,d!==2 && d!==4);
+      }
+    }
+    // Timing lines xen kẽ, bỏ vùng finder đã được đặt.
+    for (let i=8; i<n-8; i++) {
+      if (!reserved[6][i]) setFunction(i,6,i%2===0);
+      if (!reserved[i][6]) setFunction(6,i,i%2===0);
+    }
+    // Alignment 5×5: viền/tâm đen, vòng giữa trắng.
+    for (const cy of spec.align) for (const cx of spec.align) {
+      if (reserved[cy][cx]) continue;
+      for (let dy=-2; dy<=2; dy++) for (let dx=-2; dx<=2; dx++)
+        setFunction(cx+dx,cy+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1);
+    }
+    return {matrix,reserved};
+  }
+  function putFormat(matrix, reserved, mask) {
+    const n=matrix.length;
+    // ECC-L có mã 01; BCH và XOR mask cố định theo QR spec.
+    const data=(0b01<<3)|mask;
+    const format=((data<<10)|bchRemainder(data<<10,0x537))^0x5412;
+    const bit=i=>((format>>>i)&1)!==0;
+    for (let i=0;i<=5;i++) { matrix[i][8]=bit(i); reserved[i][8]=true; }
+    matrix[7][8]=bit(6); reserved[7][8]=true;
+    matrix[8][8]=bit(7); reserved[8][8]=true;
+    matrix[8][7]=bit(8); reserved[8][7]=true;
+    for (let i=9;i<15;i++) { matrix[8][14-i]=bit(i); reserved[8][14-i]=true; }
+    for (let i=0;i<8;i++) { matrix[8][n-1-i]=bit(i); reserved[8][n-1-i]=true; }
+    for (let i=8;i<15;i++) { matrix[n-15+i][8]=bit(i); reserved[n-15+i][8]=true; }
+    matrix[n-8][8]=true; reserved[n-8][8]=true; // dark module cố định
+  }
+  function placeData(matrix,reserved,codewords,mask) {
+    const n=matrix.length, bits=[];
+    for (const byte of codewords) appendBits(bits,byte,8);
+    let index=0, upward=true;
+    for (let right=n-1; right>=1; right-=2) {
+      if (right===6) right=5;
+      for (let vert=0; vert<n; vert++) {
+        const y=upward ? n-1-vert : vert;
+        for (let j=0;j<2;j++) {
+          const x=right-j;
+          if (!reserved[y][x]) {
+            let dark=index<bits.length ? bits[index]===1 : false;
+            if (maskCondition(mask,x,y)) dark=!dark;
+            matrix[y][x]=dark; index++;
+          }
+        }
+      }
+      upward=!upward;
+    }
+  }
+  // Chấm phạt chuẩn giúp chọn mask có xu hướng dễ quét; tính trên matrix sau format.
+  function penalty(matrix) {
+    const n=matrix.length; let score=0;
+    function lineScore(line) {
+      let s=0, run=1;
+      for (let i=1;i<line.length;i++) { if (line[i]===line[i-1]) run++; else { if(run>=5)s+=3+run-5; run=1; } }
+      if(run>=5)s+=3+run-5;
+      // Finder-like 1011101 có ít nhất bốn ô trắng liền kề một phía.
+      for(let i=0;i<=line.length-7;i++) {
+        if(line[i]&&!line[i+1]&&line[i+2]&&line[i+3]&&line[i+4]&&!line[i+5]&&line[i+6]) {
+          const before=i>=4 && !line[i-1]&&!line[i-2]&&!line[i-3]&&!line[i-4];
+          const after=i+10<line.length && !line[i+7]&&!line[i+8]&&!line[i+9]&&!line[i+10];
+          if(before) s+=40; if(after) s+=40;
+        }
+      }
+      return s;
+    }
+    for(let y=0;y<n;y++) score+=lineScore(matrix[y]);
+    for(let x=0;x<n;x++) score+=lineScore(matrix.map(row=>row[x]));
+    for(let y=0;y<n-1;y++) for(let x=0;x<n-1;x++) {
+      const c=matrix[y][x]; if(matrix[y][x+1]===c&&matrix[y+1][x]===c&&matrix[y+1][x+1]===c) score+=3;
+    }
+    let dark=0; for(const row of matrix) for(const c of row) if(c) dark++;
+    score+=Math.floor(Math.abs(dark*100/(n*n)-50)/5)*10;
+    return score;
+  }
+  function encodeQr(payload) {
+    const bytes=encoder.encode(payload);
+    const spec=QR_VERSIONS.find(v => 4+8+bytes.length*8 <= v.data*8);
+    if (!spec) throw new Error(`Le contenu dài ${bytes.length} byte UTF‑8; giới hạn là 106 byte. Hãy rút ngắn nội dung.`);
+    const data=makeDataCodewords(bytes,spec);
+    const all=Uint8Array.from([...data,...rsRemainder(data,spec.ecc)]);
+    let best=null, bestScore=Infinity;
+    for(let mask=0;mask<8;mask++) {
+      const {matrix,reserved}=createBase(spec);
+      putFormat(matrix,reserved,mask); placeData(matrix,reserved,all,mask);
+      const score=penalty(matrix);
+      if(score<bestScore) { bestScore=score; best=matrix; }
+    }
+    return {matrix:best,version:spec.version,bytes:bytes.length};
+  }
+  function render(payload) {
+    const result=encodeQr(payload), matrix=result.matrix, quiet=4, scale=12;
+    const dimension=(matrix.length+quiet*2)*scale;
+    const canvas=el('qrCanvas'); canvas.width=dimension; canvas.height=dimension;
+    const ctx=canvas.getContext('2d',{alpha:false});
+    ctx.fillStyle='#fff'; ctx.fillRect(0,0,dimension,dimension); ctx.fillStyle='#111';
+    for(let y=0;y<matrix.length;y++) for(let x=0;x<matrix.length;x++) if(matrix[y][x]) ctx.fillRect((x+quiet)*scale,(y+quiet)*scale,scale,scale);
+    canvas.classList.remove('hidden'); el('placeholder').classList.add('hidden');
+    el('meta').textContent=`Phiên bản ${result.version} · ECC-L`;
+    el('byteInfo').textContent=`${result.bytes} / 106 byte UTF‑8 · ảnh ${dimension} × ${dimension} px`;
+    el('download').disabled=false; el('copy').disabled=false;
+    currentPayload=payload; currentVersion=result.version;
+    return result;
+  }
+  function setStatus(text,type='') { const node=el('status'); node.textContent=text; node.className='status'+(type?' '+type:''); }
+  function updatePanels() {
+    const kind=el('kind').value;
+    document.querySelectorAll('.panel').forEach(panel=>panel.classList.toggle('hidden',panel.id!==`panel-${kind}`));
+    el('wifi-password-wrap').classList.toggle('hidden',el('security').value==='nopass');
+  }
+  el('kind').addEventListener('change',updatePanels);
+  el('security').addEventListener('change',updatePanels);
+  el('generate').addEventListener('click',()=>{
+    try {
+      const payload=makePayload();
+      if(!payload.trim()) throw new Error('Vui lòng nhập nội dung cần mã hóa.');
+      const result=render(payload);
+      setStatus(`Đã tạo QR phiên bản ${result.version}. Nội dung không rời khỏi thiết bị.`,'good');
+    } catch(error) { setStatus(error.message,'error'); }
+  });
+  el('download').addEventListener('click',()=>{
+    const canvas=el('qrCanvas'); if(!currentPayload) return;
+    canvas.toBlob(blob=>{
+      if(!blob) { setStatus('Không tạo được PNG. Hãy thử lại.','error'); return; }
+      const link=document.createElement('a'); link.href=URL.createObjectURL(blob);
+      link.download=`ma-qr-v${currentVersion}.png`; document.body.appendChild(link); link.click(); link.remove();
+      setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+    },'image/png');
+  });
+  el('copy').addEventListener('click',async()=>{
+    if(!currentPayload) return;
+    try {
+      if(navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(currentPayload);
+      else {
+        const temp=document.createElement('textarea'); temp.value=currentPayload; temp.style.position='fixed'; temp.style.opacity='0'; document.body.appendChild(temp); temp.select();
+        const ok=document.execCommand('copy'); temp.remove(); if(!ok) throw new Error('Trình duyệt từ chối sao chép.');
+      }
+      setStatus('Đã sao chép payload vào clipboard.','good');
+    } catch(error) { setStatus('Không sao chép được tự động. Hãy thử trình duyệt khác hoặc kiểm tra quyền clipboard.','error'); }
+  });
+  updatePanels();
+})();
+</script>
+</body>
+</html>
